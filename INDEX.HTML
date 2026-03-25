@@ -61,10 +61,10 @@
         </header>
 
         <div class="grid" id="habits-grid">
-            <!-- Dynamic habit cards will be inserted here -->
+            
         </div>
 
-        <!-- Empty state placeholder -->
+        
         <div id="empty-state" style="display: none; text-align: center; margin-top: 4rem; padding: 4rem; background: rgba(255,255,255,0.02); border-radius: 40px; border: 1px dashed var(--border-color);">
             <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.3rem;">Your dashboard is waiting for your first commitment.</p>
             <a href="add-habit.html" class="btn" style="display: inline-flex; width: auto; padding-left: 3rem; padding-right: 3rem;">Start Your Journey</a>
@@ -77,10 +77,10 @@
             const emptyState = document.getElementById("empty-state");
             const dateDisplay = document.getElementById("current-date");
             
-            // Set current date
+            
             dateDisplay.textContent = HabitApp.getCurrentDateString();
             
-            // Updates the Level and XP display
+            
             let lastLevel = HabitApp.getPlayerStats().level;
 
             function updateLevelDisplay() {
@@ -94,7 +94,7 @@
                 xpEl.textContent = `${stats.xp} XP`;
                 xpFill.style.width = `${stats.progress}%`;
 
-                // Unique: Visual feedback for Level Up
+                
                 if (stats.level > lastLevel) {
                     statusCard.classList.add("level-up-animate");
                     setTimeout(() => statusCard.classList.remove("level-up-animate"), 3000);
@@ -102,7 +102,7 @@
                 }
             }
 
-            // Unique: Simple Motivation Generator
+            
             const quotes = [
                 "The secret of your future is hidden in your daily routine.",
                 "Small habits make a big difference.",
@@ -116,7 +116,7 @@
             }
             refreshQuote();
             
-            // Function to render habits
+            
             function renderHabits() {
                 const habits = HabitApp.getHabits();
                 const today = new Date().toISOString().split('T')[0];
@@ -163,11 +163,11 @@
                 });
             }
             
-            // Initial render
+            
             renderHabits();
             updateLevelDisplay();
             
-            // Global function for habit completion
+            
             window.markAsDone = (id) => {
                 HabitApp.toggleHabit(id);
                 renderHabits();

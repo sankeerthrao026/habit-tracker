@@ -48,7 +48,7 @@
         <section style="margin-top: 4rem;">
             <h2>Consistency Overview</h2>
             <div id="consistency-cards" class="grid" style="margin-top: 1.5rem;">
-                <!-- Detailed progress for each habit -->
+
             </div>
         </section>
     </main>
@@ -58,12 +58,12 @@
             const habits = HabitApp.getHabits();
             const today = new Date().toISOString().split('T')[0];
             
-            // Basic Stats
+            
             document.getElementById("total-habits").textContent = habits.length;
             document.getElementById("habits-done-today").textContent = habits.filter(h => h.lastCompleted === today).length;
             document.getElementById("total-streaks").textContent = habits.reduce((acc, h) => acc + h.streak, 0);
 
-            // Detailed Cards
+            
             const container = document.getElementById("consistency-cards");
             if (habits.length === 0) {
                 container.innerHTML = "<p style='color: var(--text-muted);'>No data to show yet.</p>";
